@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Мир Элиар — VR MMORPG</title>
+    <meta name="description" content="VR MMORPG пролог: семь залов пробуждения, выбор языка, 15-частная IK кастомизация, бой со слизнями и портал в город." />
+    <meta property="og:title" content="Мир Элиар — VR MMORPG" />
+    <meta property="og:description" content="VR MMORPG пролог: семь залов пробуждения, выбор языка, 15-частная IK кастомизация, бой со слизнями и портал в город." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Custom Dual Entry Overlay (VR Priority + Browser Keyboard Mode) -->
+    <div id="entry-screen">
+      <div class="entry-card">
+        <div class="entry-crest">✦</div>
+        <h1 class="entry-title">МИР ЭЛИАР</h1>
+        <p class="entry-subtitle">VR MMORPG · Путь Пробуждения (7 Залов и Город)</p>
+        <div class="entry-name-field">
+          <label for="input-player-name" class="entry-name-label">Имя / Никнейм персонажа</label>
+          <input
+            id="input-player-name"
+            class="entry-name-input"
+            type="text"
+            maxlength="24"
+            autocomplete="nickname"
+            placeholder="Введите имя или никнейм..."
+          />
+          <div id="entry-name-error" class="entry-name-error hidden">Пожалуйста, введите имя или никнейм перед входом</div>
+        </div>
+        <div class="entry-buttons">
+          <button id="btn-enter-vr" class="btn-primary">
+            <span class="btn-icon">🥽</span>
+            <span>Войти в VR (Quest 3)</span>
+          </button>
+          <button id="btn-enter-browser" class="btn-secondary">
+            <span class="btn-icon">⌨️</span>
+            <span>Браузерный режим (Клавиатура)</span>
+          </button>
+        </div>
+        <div id="entry-vr-status" class="entry-status"></div>
+        <div class="entry-hints">
+          <div><b>VR Quest 3:</b> Левый стик — ходьба, Правый — поворот, Курок или кнопка хвата (Grip) — взять любой предмет за любую часть, Бросок — отпустить.</div>
+          <div><b>Браузер:</b> WASD — ходьба, Зажать ПКМ или клик по экрану — обзор, ЛКМ / E — взять и бросить / удар, C — кристалл, R — сброс позиции.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Browser HUD (hidden until browser mode starts) -->
+    <div id="browser-hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-badge" id="hud-location">1. Камера появления</div>
+        <div class="hud-badge hud-coins" id="hud-coins">
+          <span class="coin-dot-gold"></span><span id="hud-gold-val">0</span>
+          <span class="coin-dot-silver"></span><span id="hud-silver-val">0</span>
+          <span class="lockpick-tag hidden" id="hud-lockpicks-wrap">🗝 <span id="hud-lockpicks-val">0</span></span>
+        </div>
+        <div class="hud-badge" id="hud-lang">Язык: Русский</div>
+        <div class="hud-badge" id="hud-players">Игроки в комнате: 1 / 30</div>
+      </div>
+      <div class="hud-crosshair" id="hud-crosshair">+</div>
+      <div class="hud-prompt hidden" id="hud-prompt"></div>
+      <form id="npc-chat-bar" class="npc-chat-bar hidden" autocomplete="off">
+        <button type="button" id="npc-mic-btn" class="npc-mic-btn" title="Voice input [M]">🎤</button>
+        <input
+          id="npc-chat-input"
+          class="npc-chat-input"
+          type="text"
+          maxlength="220"
+          placeholder="Say something to Lyra..."
+        />
+        <button type="submit" id="npc-send-btn" class="hud-btn">Send</button>
+      </form>
+      <div class="hud-bottom">
+        <span id="hud-controls-text">WASD: идти · Мышь: обзор (клик для захвата) · E / ЛКМ: взять / бросить / удар · C: кристалл · R: сброс</span>
+        <button id="hud-lock-pointer" class="hud-btn">Захват мыши</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

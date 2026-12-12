@@ -1,0 +1,8 @@
+{
+  "name": "Мир Элиар — VR MMORPG",
+  "description": "VR MMORPG пролог: семь залов пробуждения, выбор языка, 15-частная IK кастомизация, бой со слизнями и портал в город.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
